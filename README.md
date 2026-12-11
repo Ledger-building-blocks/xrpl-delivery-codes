@@ -1,0 +1,55 @@
+# XRPL Delivery Codes
+
+Proof that the right goods reached the right people, without asking drivers or recipients to know anything about crypto.
+
+## Why this exists
+
+The largest aid-fraud cases weren't hacks. They were real shipments that ended up in the wrong places, and rosters of people who were never served. A photo alone can't catch that. This add-on checks the two things a fraudster would have to fake: the pallet (a supplier-signed code that works once, on the right route) and the recipient (a one-time code only they received).
+
+## What's inside
+
+| File | What it does |
+|---|---|
+| `blocks/pallet-codes.js` | Single-use, supplier-signed pallet codes, including where each pallet must end up. Flags unknown codes, a second pickup or drop-off, a drop-off at the wrong place or too soon after pickup, a phone clock that disagrees with the server, and broken seals. |
+| `blocks/recipient-codes.js` | The server side of the recipient's one-time code: 5 tries then locked, one use, one delivery, expiry, and a keyed tag for the on-ledger proof. Flags made-up rosters: one phone collecting for many families, a device confirming faster than real handovers allow, one person at several sites in a day, and sudden spikes at a site. |
+
+Both are pure logic with no dependencies: keep them on your own server.
+
+## Quick start
+
+```js
+import * as rc from "./blocks/recipient-codes.js";
+
+const store = rc.createStore();
+const { code } = rc.issueCode(store, "DLV-1042", { to: hashedPhone, site: "Eastside pantry" });
+// text `code` to the recipient; the driver types what the recipient reads out:
+const r = rc.checkCode(store, "DLV-1042", typed, { by: driverDeviceId });
+console.log(rc.flags(store));   // anything that looks fabricated, for a person to review
+```
+
+## How it's been tested
+
+`npm test`: **17 attacks, all blocked**, 4 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
+
+- Code guessing and reused codes.
+- Shipments diverted to the wrong place.
+- QR stickers swapped onto pallets.
+- Phone clocks set ahead.
+- Fabricated recipient rosters.
+
+## Where this can go next
+
+- NFC/RFID chips in tamper-evident seals.
+- Offline-first driver apps.
+- Privacy-preserving recipient checks.
+- Reputation scores for suppliers built from delivery history.
+
+## Part of XRPL Building Blocks
+
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (613 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+
+**Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
+
+## License
+
+Apache-2.0. See `LICENSE`.

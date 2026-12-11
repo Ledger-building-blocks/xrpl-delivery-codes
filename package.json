@@ -1,0 +1,13 @@
+{
+  "name": "xrpl-delivery-codes",
+  "version": "0.1.0",
+  "description": "",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node test/attacks42.test.js && node test/attacks53.test.js"
+  },
+  "dependencies": {
+    "xrpl": "5.4.0"
+  }
+}
