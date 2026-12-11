@@ -29,7 +29,7 @@ console.log(rc.flags(store));   // anything that looks fabricated, for a person 
 
 ## How it's been tested
 
-`npm test`: **17 attacks, all blocked**, 4 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
+`npm test`: **24 attacks, all blocked**, and 7 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
 
 - Code guessing and reused codes.
 - Shipments diverted to the wrong place.
@@ -46,7 +46,7 @@ console.log(rc.flags(store));   // anything that looks fabricated, for a person 
 
 ## Part of XRPL Building Blocks
 
-This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (619 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (626 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
 
 **Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
 
