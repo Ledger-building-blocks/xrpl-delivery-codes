@@ -1,5 +1,7 @@
 # XRPL Delivery Codes
 
+[![tests](https://github.com/Ledger-building-blocks/xrpl-delivery-codes/actions/workflows/test.yml/badge.svg)](https://github.com/Ledger-building-blocks/xrpl-delivery-codes/actions/workflows/test.yml)
+
 Proof that the right goods reached the right people, without asking drivers or recipients to know anything about crypto.
 
 ## Why this exists
