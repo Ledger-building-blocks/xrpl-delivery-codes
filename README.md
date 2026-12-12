@@ -20,8 +20,8 @@ Both are pure logic with no dependencies: keep them on your own server.
 ```js
 import * as rc from "./blocks/recipient-codes.js";
 
-const store = rc.createStore();
-const { code } = rc.issueCode(store, "DLV-1042", { to: hashedPhone, site: "Eastside pantry" });
+const store = rc.createStore({ secret: process.env.CODES_SECRET });   // 64 random hex characters, kept outside the database
+const { code } = rc.issueCode(store, "DLV-1042", { to: phone, site: "Eastside pantry" });   // only a keyed tag of the phone is stored
 // text `code` to the recipient; the driver types what the recipient reads out:
 const r = rc.checkCode(store, "DLV-1042", typed, { by: driverDeviceId });
 console.log(rc.flags(store));   // anything that looks fabricated, for a person to review
@@ -46,7 +46,7 @@ console.log(rc.flags(store));   // anything that looks fabricated, for a person 
 
 ## Part of XRPL Building Blocks
 
-This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (657 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (662 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
 
 **Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
 
