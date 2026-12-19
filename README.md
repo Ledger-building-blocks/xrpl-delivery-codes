@@ -29,6 +29,13 @@ const r = rc.checkCode(store, "DLV-1042", typed, { by: driverDeviceId });
 console.log(rc.flags(store));   // anything that looks fabricated, for a person to review
 ```
 
+## What you have to supply
+
+`createStore()` and `createRegistry()` keep their records in memory. Nothing is written to disk for you.
+
+- **Save the store and the registry yourself** (a database or a file) and load them again on start-up. A program that restarts with an empty store forgets which codes were issued, used or locked out, so a used code would be accepted again.
+- **One writer at a time.** Two programs working from separate copies can each accept the same code once.
+
 ## How it's been tested
 
 `npm test`: **29 attacks, all blocked**, and 10 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
@@ -48,7 +55,7 @@ console.log(rc.flags(store));   // anything that looks fabricated, for a person 
 
 ## Part of XRPL Building Blocks
 
-This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (727 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (742 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
 
 **Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
 
