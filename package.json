@@ -1,11 +1,12 @@
 {
   "name": "xrpl-delivery-codes",
   "version": "0.1.0",
-  "description": "",
+  "description": "Supplier-signed pallet codes and one-time recipient codes that flag fabricated deliveries, for the XRP Ledger. Testnet only, not audited.",
+  "homepage": "https://github.com/Ledger-building-blocks/xrpl-delivery-codes#readme",
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "test": "node test/file-store.test.js && node test/attacks42.test.js && node test/attacks53.test.js && node test/attacks63.test.js && node test/attacks64.test.js && node test/attacks76.test.js"
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "xrpl": "5.4.0"
