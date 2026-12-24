@@ -14,7 +14,7 @@ The largest aid-fraud cases weren't hacks. They were real shipments that ended u
 
 | File | What it does |
 |---|---|
-| `blocks/pallet-codes.js` | Single-use, supplier-signed pallet codes, including where each pallet must end up. Flags unknown codes, a second pickup or drop-off, a drop-off at the wrong place or too soon after pickup, a phone clock that disagrees with the server, and broken seals. |
+| `blocks/pallet-codes.js` | Single-use, supplier-signed pallet codes, including where each pallet must end up. Flags unknown codes, a second pickup or drop-off, a drop-off at the wrong place or too soon after pickup, a phone clock that disagrees with the server, and broken seals. A broken seal puts the pallet on hold until a person decides (`resolveHold`). |
 | `blocks/recipient-codes.js` | The server side of the recipient's one-time code: 5 tries then locked, one use, one delivery, expiry, and a keyed tag for the on-ledger proof. Flags made-up rosters: one phone collecting for many families, a device confirming faster than real handovers allow, one person at several sites in a day, and sudden spikes at a site. |
 
 Both are pure logic with no dependencies: keep them on your own server.
@@ -27,7 +27,7 @@ import * as rc from "./blocks/recipient-codes.js";
 const store = rc.createStore({ secret: process.env.CODES_SECRET });   // 64 random hex characters, kept outside the database
 const { code } = rc.issueCode(store, "DLV-1042", { to: phone, site: "Eastside pantry" });   // only a keyed tag of the phone is stored
 // text `code` to the recipient; the driver types what the recipient reads out:
-const r = rc.checkCode(store, "DLV-1042", typed, { by: driverDeviceId });
+const r = rc.checkCode(store, "DLV-1042", typed, { by: driverDeviceId, site: "Eastside pantry" });   // site: where the device is; a code issued for another site is refused
 console.log(rc.flags(store));   // anything that looks fabricated, for a person to review
 ```
 
@@ -40,7 +40,7 @@ console.log(rc.flags(store));   // anything that looks fabricated, for a person 
 
 ## How it's been tested
 
-`npm test`: **36 attacks, all blocked**, and 11 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
+`npm test`: **151 attacks, all blocked**, and 25 honest checks. The full suite adds random-input stress tests, special-name tricks and timing tests on huge inputs, among others:
 
 - Code guessing and reused codes.
 - Shipments diverted to the wrong place.

@@ -2,6 +2,24 @@
 
 Every fix here was found by a round of deliberate attacks against the code, run after the previous round's fixes. Holes are listed only after they're fixed, and each fix comes with a test that proves it.
 
+## Round 84 (December 2026): the first outside review by a second AI
+
+A second AI (not the one that wrote this code) was given the add-on cold and asked to break it. It read the code, wrote its own attacks, ran them, and then switched checks off one at a time to see whether the tests noticed. Several attacks got through, and many single checks could be switched off without any test in this add-on noticing. All of that is fixed here, and each fix is a test that fails on the old code. This entry covers what could be read from the review's summary; its full report may add more.
+
+**Delivery codes (recipient codes and pallet codes)**
+
+- **Times given as text.** A code's lifetime or issue time passed as text got through the range checks ("1000" > 0 is true) and was then joined to the time instead of added, so the expiry landed thousands of years out and the 72-hour limit stopped applying. Times must now be real numbers, and "expired" is written so that anything that isn't a real time is expired.
+- **Delivery 123 and delivery "123" were two keys**, so one delivery could hold two live codes. The id is now one text key.
+- **A broken seal was flagged and then forgotten.** After a broken-seal pickup the drop went through as delivered, and a broken-seal drop was recorded as the pallet's one drop-off. A broken seal now puts the pallet on hold until a person decides (`resolveHold`). **This changes behaviour.**
+
+Every check in this add-on's own code now has a test that notices if it is switched off (re-run after the fixes: all noticed, apart from ones that give the same answer either way). The shared sending code also refuses a fee that isn't a plain whole number of drops.
+
+**Delivery codes (from the full report)**
+
+- **The check never asked where the handover was happening**, so every confirmation was counted at the site the code was issued for. Pass `{ site }` to `checkCode`: a code issued for another site is refused (without using up a try) and shows up in `flags` as `code_tried_at_wrong_site`.
+- The file store now says which file to look at when a crash left a half-finished update behind (it used to fail with a bare system error).
+- Noted, not changed: the pallet payload doesn't contain the supplier's name. The supplier is bound by the key: your `verify(payload, signature, supplier)` must use its third argument to choose the key it checks against.
+
 ## Packaging: the README's test counts now check themselves
 
 - `npm test` now runs `scripts/run-tests.mjs`, which runs every test file, counts the attacks blocked and the honest-use checks that ran, and fails if the README states different numbers. An outside reviewer found several READMEs had fallen behind the tests; with this, a README that is off fails the build.
